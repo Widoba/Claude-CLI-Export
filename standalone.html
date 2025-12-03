@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Claude Conversation Exporter - Standalone</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #5436DA 0%, #4329B8 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .header p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    
+    .content {
+      padding: 30px;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #5436DA;
+    }
+    
+    .section h2 {
+      color: #5436DA;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+    
+    .section p {
+      margin-bottom: 10px;
+      line-height: 1.6;
+      color: #555;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+    
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      font-family: monospace;
+    }
+    
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #5436DA;
+      box-shadow: 0 0 0 3px rgba(84, 54, 218, 0.1);
+    }
+    
+    button {
+      background: #5436DA;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+    
+    button:hover {
+      background: #4329B8;
+    }
+    
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+      font-size: 14px;
+    }
+    
+    .status.show {
+      display: block;
+    }
+    
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    
+    .instructions {
+      background: #e8f4fd;
+      border-left: 4px solid #5436DA;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+    
+    .instructions ol {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+    
+    .instructions li {
+      margin-bottom: 8px;
+    }
+    
+    .instructions code {
+      background: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #5436DA;
+    }
+    
+    .bookmarklet-section {
+      background: #fff3cd;
+      border-left-color: #ffc107;
+    }
+    
+    .bookmarklet-code {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      word-break: break-all;
+    }
+    
+    .bookmarklet-link {
+      display: inline-block;
+      background: #ffc107;
+      color: #333;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    
+    .bookmarklet-link:hover {
+      background: #ffb300;
+    }
+    
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      color: #856404;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+    }
+    
+    .warning strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 Claude Conversation Exporter</h1>
+      <p>Standalone Version - No Extension Required</p>
+    </div>
+    
+    <div class="content">
+      <div class="section">
+        <h2>📋 Setup Instructions</h2>
+        <div class="instructions">
+          <p><strong>Step 1:</strong> Get your Organization ID</p>
+          <ol>
+            <li>Go to <a href="https://claude.ai/settings/account" target="_blank">claude.ai/settings/account</a></li>
+            <li>Copy your Organization ID (it looks like: <code>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code>)</li>
+            <li>Paste it below and click "Save Settings"</li>
+          </ol>
+        </div>
+        
+        <label for="orgId">Organization ID:</label>
+        <input type="text" id="orgId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        <button id="saveBtn">Save Settings</button>
+        <div id="status" class="status"></div>
+      </div>
+      
+      <div class="section">
+        <h2>🔧 Test Your Settings</h2>
+        <p>After saving your Organization ID, test if it works:</p>
+        <button id="testBtn">Test Connection</button>
+        <div id="testStatus" class="status"></div>
+        <div class="warning" style="margin-top: 15px;">
+          <strong>⚠️ Note:</strong> If you see a CORS error when testing, that's normal when opening the file directly. The bookmarklet will work fine because it runs on claude.ai pages. To test the connection, either:
+          <ol style="margin-top: 10px; margin-left: 20px;">
+            <li>Serve this file from a local web server (see instructions below), or</li>
+            <li>Skip the test - the bookmarklet will work regardless</li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2>🌐 Running a Local Server (Optional)</h2>
+        <p>If you want to test the connection from this page, you need to serve it from a local web server instead of opening the file directly:</p>
+        <div class="instructions">
+          <p><strong>Python (easiest):</strong></p>
+          <ol>
+            <li>Open Terminal/Command Prompt</li>
+            <li>Navigate to this folder: <code>cd /path/to/Claude-Conversation-Exporter</code></li>
+            <li>Run: <code>python3 -m http.server 8000</code> (or <code>python -m http.server 8000</code> on Windows)</li>
+            <li>Open: <code>http://localhost:8000/standalone.html</code></li>
+          </ol>
+          <p style="margin-top: 15px;"><strong>Node.js:</strong></p>
+          <ol>
+            <li>Install: <code>npm install -g http-server</code></li>
+            <li>Navigate to this folder</li>
+            <li>Run: <code>http-server</code></li>
+            <li>Open the URL shown in the terminal</li>
+          </ol>
+        </div>
+        <p style="margin-top: 15px; color: #666; font-size: 14px;"><strong>Note:</strong> You don't need to do this! The bookmarklet works perfectly fine without a server. This is only if you want to test the connection from this setup page.</p>
+      </div>
+      
+      <div class="section bookmarklet-section">
+        <h2>📌 Quick Access Bookmarklet</h2>
+        <p>Drag this button to your bookmarks bar for quick access on any Claude.ai page:</p>
+        <a href="javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/yourusername/claude-exporter@main/standalone-inject.js';document.body.appendChild(s);})();" class="bookmarklet-link" id="bookmarkletLink">📥 Export Claude Conversation</a>
+        <p style="margin-top: 15px; font-size: 13px; color: #666;">Or copy this code and create a bookmark manually:</p>
+        <div class="bookmarklet-code" id="bookmarkletCode"></div>
+      </div>
+      
+      <div class="section">
+        <h2>🌐 How to Use</h2>
+        <div class="instructions">
+          <p><strong>Method 1: Bookmarklet (Recommended)</strong></p>
+          <ol>
+            <li>Save your Organization ID above (or it's already hardcoded in the files)</li>
+            <li>Drag the bookmarklet button to your bookmarks bar</li>
+            <li>Go to any Claude.ai conversation page (or the main Claude.ai page for bulk export)</li>
+            <li>Click the bookmarklet in your bookmarks bar</li>
+            <li>A control panel will appear with options to export the current conversation or all conversations</li>
+          </ol>
+          
+          <p style="margin-top: 20px;"><strong>Method 2: Browser Console</strong></p>
+          <ol>
+            <li>Open any Claude.ai conversation page</li>
+            <li>Press F12 (or Cmd+Option+I on Mac) to open Developer Tools</li>
+            <li>Go to the Console tab</li>
+            <li>Paste the code from the bookmarklet section</li>
+            <li>Press Enter to run it</li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="warning">
+        <strong>⚠️ Important Notes:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>You must be logged into Claude.ai for this to work</li>
+          <li>The Organization ID is stored locally in your browser (localStorage) or hardcoded in the files</li>
+          <li>This tool only works on claude.ai pages</li>
+          <li>No data is sent to external servers - everything runs in your browser</li>
+          <li><strong>Bulk Export:</strong> Use "Export All Conversations (ZIP)" to export all your conversations at once. This works from any Claude.ai page and creates a ZIP file with all conversations plus a summary.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <script src="standalone.js"></script>
+</body>
+</html>
+
