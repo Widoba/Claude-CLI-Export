@@ -9,9 +9,9 @@
   window.claudeExporterInjected = true;
   
   // ============================================================================
-  // DEFAULT ORGANIZATION ID - Replace this with your Organization ID
+  // DEFAULT ORGANIZATION ID - Leave empty, users must configure their own
   // ============================================================================
-  const DEFAULT_ORG_ID = 'f11e0bc0-cbe5-4b0b-aac1-6cfe104814a4'; // Paste your Organization ID here (e.g., 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx')
+  const DEFAULT_ORG_ID = ''; // Users must set their Organization ID via the UI
   // ============================================================================
   
   // Get organization ID from URL parameter, localStorage, or default
@@ -21,6 +21,12 @@
   if (!orgId) {
     alert('Organization ID not found. Please:\n1. Go to the standalone.html page\n2. Set your Organization ID\n3. Try again');
     return;
+  }
+  
+  // Save orgId to localStorage if it's not already saved (persist for future use)
+  // This ensures the orgId is saved after first use, even if it came from URL parameter
+  if (orgId && orgId !== localStorage.getItem('claudeExporter_organizationId')) {
+    localStorage.setItem('claudeExporter_organizationId', orgId);
   }
   
   // Default model timeline for null models

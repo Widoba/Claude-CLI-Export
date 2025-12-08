@@ -2,9 +2,9 @@
 // Uses localStorage instead of chrome.storage
 
 // ============================================================================
-// DEFAULT ORGANIZATION ID - Replace this with your Organization ID
+// DEFAULT ORGANIZATION ID - Leave empty, users must configure their own
 // ============================================================================
-const DEFAULT_ORG_ID = 'f11e0bc0-cbe5-4b0b-aac1-6cfe104814a4'; // Paste your Organization ID here (e.g., 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx')
+const DEFAULT_ORG_ID = ''; // Users must set their Organization ID via the UI
 // ============================================================================
 
 // Load saved settings on page load
@@ -14,10 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
   if (savedOrgId) {
     document.getElementById('orgId').value = savedOrgId;
-    // If using default, save it to localStorage
-    if (DEFAULT_ORG_ID && !localStorage.getItem('claudeExporter_organizationId')) {
-      localStorage.setItem('claudeExporter_organizationId', DEFAULT_ORG_ID);
-    }
     showStatus('status', 'Organization ID loaded', 'success');
     setTimeout(() => hideStatus('status'), 2000);
   }
@@ -68,7 +64,10 @@ document.getElementById('testBtn').addEventListener('click', async () => {
     
     if (response.ok) {
       const data = await response.json();
-      showStatus('testStatus', `Success! Found ${data.length} conversations.`, 'success');
+      // Save orgId to localStorage if test is successful (persist for future use)
+      localStorage.setItem('claudeExporter_organizationId', orgId);
+      generateBookmarklet(); // Regenerate bookmarklet with saved org ID
+      showStatus('testStatus', `Success! Found ${data.length} conversations. Organization ID saved.`, 'success');
     } else if (response.status === 401) {
       showStatus('testStatus', 'Not authenticated. Please make sure you are logged into Claude.ai in another tab.', 'error');
     } else if (response.status === 403) {

@@ -63,12 +63,10 @@ This will:
 
 1. **Configure Your Organization ID**
    - After running the install command, your browser will open to the setup page
-   - You should see Paradox's Org ID pre-filled.
+   - Go to [https://claude.ai/settings/account](https://claude.ai/settings/account) in another tab
+   - Copy your Organization ID (UUID format)
+   - Paste it into the standalone page and click "Save Settings"
    - Click "Test Connection" to verify it works
-   > **ℹ️ If the Org ID is missing:**  
-   > 1. Go to [https://claude.ai/settings/account](https://claude.ai/settings/account) in another tab  
-   > 2. Copy your Organization ID (UUID format)  
-   > 3. Paste it into the standalone page and click "Save Settings"
 
 2. **Create the Bookmarklet**
    - Drag the bookmarklet button from the standalone page to your bookmarks bar
