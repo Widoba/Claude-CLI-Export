@@ -4,27 +4,15 @@ A standalone tool that allows you to export your Claude.ai conversations in vari
 
 ## Table of Contents
 
-- [Features](#features)
 - **[Installation](#installation)**
   - [Quick Install (Recommended)](#quick-install-recommended)
   - [Restart Server (After Initial Install)](#restart-server-after-initial-install)
 - **[How to Use](#how-to-use)**
   - [Initial Setup](#initial-setup)
   - [Export Conversations](#export-conversations)
-- [Detailed Documentation](#detailed-documentation)
-  - [Export Formats](#export-formats)
-  - [Why Export Your Claude.ai Conversations?](#why-export-your-claudeai-conversations)
-  - [Advantages Over Official Claude.ai Export](#advantages-over-official-claudeai-export)
-  - [How It Works](#how-it-works)
-  - [Troubleshooting](#troubleshooting)
-  - [Privacy & Security](#privacy--security)
-  - [Known Limitations](#known-limitations)
+- [Troubleshooting](#troubleshooting)
 - [Manual Installation](#manual-installation)
 - [Chrome Extension Installation](#chrome-extension-installation)
-- [File Structure](#file-structure)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgments](#acknowledgments)
 
 ## Features
 
