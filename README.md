@@ -40,6 +40,23 @@ This will:
 
 **Need help?** See [Manual Installation](#manual-installation) or [Chrome Extension Installation](#chrome-extension-installation) for alternative methods.
 
+### Restart Server (After Initial Install)
+
+If you've already installed the project and want to restart the server, use this command:
+
+```bash
+cd ~/Documents/Claude-CLI-Export && (lsof -ti:8000 | xargs kill -9 2>/dev/null || true) && (lsof -ti:8080 | xargs kill -9 2>/dev/null || true) && chmod +x start-server.sh && ./start-server.sh
+```
+
+This will:
+1. Navigate to the project folder
+2. Check for and kill any processes using port 8000 (Python server)
+3. Check for and kill any processes using port 8080 (Node.js server)
+4. Ensure the startup script is executable
+5. Start the server (your browser will open automatically)
+
+> **💡 Note:** If you installed the project in a different location, replace `~/Documents/Claude-CLI-Export` with your actual project path.
+
 ## How to Use
 
 ### Initial Setup
